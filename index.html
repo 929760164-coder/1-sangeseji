@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石材专员系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        .animate-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- 石材专员详情页 -->
+    <div id="specialist-detail" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <h1 class="text-lg font-bold text-gray-800">石材专员详情</h1>
+        </div>
+        
+        <!-- 专员信息 -->
+        <div class="bg-gray-50 py-10 px-6 text-center">
+            <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=specialist" alt="专员头像" class="w-full h-full object-cover">
+            </div>
+            <h2 class="text-xl font-bold mb-1">小石</h2>
+            <p class="text-sm text-gray-500 mb-3">金牌专员 · 服务 881 客户</p>
+            <div class="flex justify-center gap-3 mb-6">
+                <span class="text-xs font-bold text-yellow-600 flex items-center gap-1">
+                    ⭐ 4.9
+                </span>
+                <span class="text-xs font-bold text-gray-400">比你家近</span>
+                <span class="text-xs font-bold text-gray-400">控货专家</span>
+            </div>
+            <button class="w-full bg-yellow-500 text-white py-3 rounded-lg font-bold mb-3 flex items-center justify-center gap-2 shadow-md shadow-yellow-100" id="consult-btn">
+                    💬 立即咨询(免费)
+                </button>
+            <button class="w-full bg-black text-white py-3 rounded-lg font-bold" id="workbench-btn">
+                专属专员工作台
+            </button>
+        </div>
+        
+        <!-- 专员介绍 -->
+        <div class="p-6">
+            <h3 class="font-bold text-lg mb-3">
+                <span class="w-2 h-2 bg-yellow-600 inline-block mr-2"></span>
+                专员介绍
+            </h3>
+            <p class="text-sm text-gray-600 mb-6">您的私人石材顾问。看不懂? 怕被坑? 找我帮您把关品质与价格。</p>
+            
+            <!-- 核心服务流程 -->
+            <h3 class="font-bold text-lg mb-3">
+                <span class="w-2 h-2 bg-yellow-600 inline-block mr-2"></span>
+                核心服务流程
+            </h3>
+            <div class="space-y-3">
+                <div class="flex gap-3">
+                    <div class="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">1</div>
+                    <div>
+                        <h4 class="font-bold text-sm">需求沟通</h4>
+                        <p class="text-xs text-gray-500">运营上门对接项目需求，预算及场所。</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">2</div>
+                    <div>
+                        <h4 class="font-bold text-sm">找货比价</h4>
+                        <p class="text-xs text-gray-500">全网筛选供应商，帮您找到性价比好货。</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">3</div>
+                    <div>
+                        <h4 class="font-bold text-sm">现场验货</h4>
+                        <p class="text-xs text-gray-500">代您现场监工，专业把关石材品质。</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0">4</div>
+                    <div>
+                        <h4 class="font-bold text-sm">交易保障</h4>
+                        <p class="text-xs text-gray-500">平台资金托管，确保安全交易。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 石材专员工作台 -->
+    <div id="workbench" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <h1 class="text-lg font-bold text-gray-800">石材专员工作台</h1>
+        </div>
+        
+        <!-- 数据概览 -->
+        <div class="p-4">
+            <div class="flex items-center justify-between bg-blue-600 p-3 rounded-lg text-white cursor-pointer hover:bg-blue-700 transition-colors" id="data-overview">
+                <div id="pending-demands" class="flex-1">
+                    <p class="text-sm font-medium">待拆解需求</p>
+                    <p class="text-2xl font-bold" id="pending-demand-count">5</p>
+                </div>
+                <i data-lucide="arrow-right" class="text-blue-200"></i>
+                <div id="executing-contracts" class="flex-1 ml-4">
+                    <p class="text-sm font-medium">待执行合同</p>
+                    <p class="text-2xl font-bold">8</p>
+                </div>
+                <i data-lucide="chevron-right" class="text-blue-200 ml-auto"></i>
+            </div>
+        </div>
+        
+        <!-- 任务详情模态框 -->
+        <div id="task-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-lg w-full max-w-md max-h-[80vh] overflow-hidden">
+                <!-- 模态框头部 -->
+                <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-gray-800" id="modal-title">待拆解需求</h3>
+                    <button class="p-2 rounded-full hover:bg-gray-100" id="close-modal">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <!-- 模态框内容 -->
+                <div class="p-4 overflow-y-auto max-h-[calc(80vh-60px)]" id="modal-content">
+                    <!-- 任务列表将动态添加到这里 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 核心工具链 -->
+            <div class="px-4 py-2">
+                <h2 class="text-sm font-bold text-gray-500 mb-3">核心工具链</h2>
+                <div class="grid grid-cols-4 gap-2 bg-white p-4 rounded-lg border border-gray-50">
+                    <div class="flex flex-col items-center gap-2 cursor-pointer hover:bg-blue-50 p-2 rounded-lg transition-colors" id="core-intelligent-disassembly">
+                        <div class="p-3 bg-gray-50 rounded-lg hover:bg-blue-100 transition-colors">
+                            <span class="text-blue-500 text-xl">✅</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-600">智能拆解</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 cursor-pointer hover:bg-blue-50 p-2 rounded-lg transition-colors" id="core-quotation-center">
+                        <div class="p-3 bg-gray-50 rounded-lg hover:bg-blue-100 transition-colors">
+                            <span class="text-emerald-500 text-xl">📄</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-600">报价中心</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 cursor-pointer hover:bg-blue-50 p-2 rounded-lg transition-colors" id="core-business-matching">
+                        <div class="p-3 bg-gray-50 rounded-lg hover:bg-blue-100 transition-colors">
+                            <span class="text-purple-500 text-xl">👥</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-600">商机撮合</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 cursor-pointer hover:bg-blue-50 p-2 rounded-lg transition-colors" id="core-performance-orders">
+                        <div class="p-3 bg-gray-50 rounded-lg hover:bg-blue-100 transition-colors">
+                            <span class="text-orange-500 text-xl">📦</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-600">履约订单</span>
+                    </div>
+                </div>
+            </div>
+        
+        <!-- 智能拆解任务 -->
+        <div class="px-4 mt-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-bold text-gray-500">智能拆解</h2>
+                <span class="text-xs text-blue-600 font-bold cursor-pointer hover:underline" id="view-all-intelligent-disassembly">查看全部</span>
+            </div>
+            <div class="space-y-3" id="intelligent-disassembly-list">
+                <!-- 智能拆解任务将动态添加到这里 -->
+            </div>
+        </div>
+        
+        <!-- 待处理任务 -->
+        <div class="px-4 mt-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-bold text-gray-500">待处理任务</h2>
+                <span class="text-xs text-blue-600 font-bold">查看报表</span>
+            </div>
+            <div class="space-y-3" id="tasks-list">
+                <div class="task-item bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex items-center justify-between cursor-pointer hover:bg-blue-50 transition-colors" data-task-id="1">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">紧急</span>
+                            <span class="text-sm font-bold text-gray-800">万科悦府-外墙花岗岩采购</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> 王经理</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 2023-10-25</span>
+                            <span class="task-status text-[9px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded ml-auto">待处理</span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-gray-300"></i>
+                </div>
+                <div class="task-item bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex items-center justify-between cursor-pointer hover:bg-blue-50 transition-colors" data-task-id="2">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-sm font-bold text-gray-800">希尔顿酒店-大理石内装</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> 李总</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 2023-10-26</span>
+                            <span class="task-status text-[9px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded ml-auto">待处理</span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-gray-300"></i>
+                </div>
+                <div class="task-item bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex items-center justify-between cursor-pointer hover:bg-blue-50 transition-colors" data-task-id="3">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-sm font-bold text-gray-800">私人别墅-景观石定制</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> 张女士</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 2023-10-27</span>
+                            <span class="task-status text-[9px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded ml-auto">待处理</span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-gray-300"></i>
+                </div>
+                <div class="task-item bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex items-center justify-between cursor-pointer hover:bg-blue-50 transition-colors" data-task-id="4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">紧急</span>
+                            <span class="text-sm font-bold text-gray-800">商业中心-地面石材铺装</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> 刘总</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 2023-10-28</span>
+                            <span class="task-status text-[9px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded ml-auto">待处理</span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-gray-300"></i>
+                </div>
+                <div class="task-item bg-white p-4 rounded-lg border border-gray-100 shadow-sm flex items-center justify-between cursor-pointer hover:bg-blue-50 transition-colors" data-task-id="5">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-sm font-bold text-gray-800">酒店大堂-背景墙石材</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> 陈经理</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 2023-10-29</span>
+                            <span class="task-status text-[9px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded ml-auto">待处理</span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-gray-300"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 公司匹配界面 -->
+    <div id="company-matching" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-to-disassembly">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">AI智能匹配</h1>
+            </div>
+        </div>
+        
+        <!-- 匹配内容 -->
+        <div class="p-4">
+            <h2 class="text-base font-bold text-gray-800 mb-4">告诉我您的需求</h2>
+            
+            <!-- 品种偏好 -->
+            <div class="mb-6">
+                <label class="text-sm font-bold text-gray-500 mb-2 block">品种偏好</label>
+                <div class="flex gap-2">
+                    <button class="bg-blue-600 text-white text-sm px-4 py-2 rounded-full">大理石</button>
+                    <button class="bg-gray-100 text-gray-800 text-sm px-4 py-2 rounded-full">花岗岩</button>
+                    <button class="bg-gray-100 text-gray-800 text-sm px-4 py-2 rounded-full">岩板</button>
+                    <button class="bg-gray-100 text-gray-800 text-sm px-4 py-2 rounded-full">青石</button>
+                </div>
+            </div>
+            
+            <!-- 面积和预算 -->
+            <div class="flex gap-4 mb-8">
+                <div class="flex-1">
+                    <label class="text-sm font-bold text-gray-500 mb-2 block">面积(㎡)</label>
+                    <input id="area-input" placeholder="11" class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex-1">
+                    <label class="text-sm font-bold text-gray-500 mb-2 block">预算(元/㎡)</label>
+                    <input id="budget-input" placeholder="199" class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            
+            <!-- 开始匹配按钮 -->
+            <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2" id="start-ai-matching">
+                ▶ 立即开始AI匹配
+            </button>
+            
+            <!-- 匹配结果区域 -->
+            <div id="matching-results" class="mt-6 hidden">
+                <h2 class="text-base font-bold text-gray-800 mb-4">匹配结果</h2>
+                <div class="space-y-3" id="results-list">
+                    <!-- 匹配结果将动态添加到这里 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 合同拟定界面 -->
+    <div id="contract-draft" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-to-matching">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">合同拟定</h1>
+            </div>
+        </div>
+        
+        <!-- 合同内容 -->
+        <div class="p-4">
+            <h2 class="text-base font-bold text-gray-800 mb-6 text-center">石材采购合同</h2>
+            
+            <!-- 双方公司信息 -->
+            <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-500">甲方（采购方）</h3>
+                        <p class="text-base font-bold text-gray-800" id="buyer-company">万科城-室内大理石采购</p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-500">乙方（供应商）</h3>
+                        <p class="text-base font-bold text-gray-800" id="seller-company">石材供应商A</p>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-500 text-center">
+                    <p>根据《中华人民共和国合同法》及相关法律法规，甲乙双方经友好协商，就石材采购事宜达成如下协议：</p>
+                </div>
+            </div>
+            
+            <!-- 合同条款 -->
+            <div class="space-y-4 mb-8">
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">一、采购内容</h3>
+                    <p class="text-sm text-gray-600">甲方同意向乙方采购大理石石材，具体规格、数量、质量要求等详见附件。</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">二、价格与支付</h3>
+                    <p class="text-sm text-gray-600">1. 本合同总价为：<span class="font-bold">¥189.05/㎡</span></p>
+                    <p class="text-sm text-gray-600">2. 支付方式：合同签订后支付30%预付款，货到验收合格后支付剩余70%货款。</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">三、交货时间与地点</h3>
+                    <p class="text-sm text-gray-600">1. 交货时间：合同签订后7个工作日内</p>
+                    <p class="text-sm text-gray-600">2. 交货地点：甲方指定地点</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">四、质量标准与验收</h3>
+                    <p class="text-sm text-gray-600">1. 石材质量应符合国家相关标准及甲方要求</p>
+                    <p class="text-sm text-gray-600">2. 甲方应在收到货物后3个工作日内完成验收</p>
+                </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="flex gap-3">
+                <button class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors" id="confirm-draft">
+                    确认拟定合同
+                </button>
+                <button class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-bold hover:bg-gray-300 transition-colors" id="cancel-draft">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 合同签署界面 -->
+    <div id="contract-sign" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-to-draft">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">合同签署</h1>
+            </div>
+        </div>
+        
+        <!-- 合同签署内容 -->
+        <div class="p-4">
+            <h2 class="text-base font-bold text-gray-800 mb-6 text-center">石材采购合同</h2>
+            
+            <!-- 合同基本信息 -->
+            <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-bold text-gray-500">合同编号：</span>
+                    <span class="text-sm text-gray-800">SC-20231218-001</span>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-bold text-gray-500">签订日期：</span>
+                    <span class="text-sm text-gray-800">2023-12-18</span>
+                </div>
+            </div>
+            
+            <!-- 双方公司信息 -->
+            <div class="mb-6">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-500 mb-2">甲方（采购方）</h3>
+                        <p class="text-base font-bold text-gray-800" id="sign-buyer-company">万科城-室内大理石采购</p>
+                        <div class="mt-4 w-32 h-20 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                            <span class="text-sm text-gray-400">甲方签字区域</span>
+                        </div>
+                        <div class="mt-2 text-center">
+                            <button class="text-sm text-blue-600 font-bold">添加签字</button>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-500 mb-2">乙方（供应商）</h3>
+                        <p class="text-base font-bold text-gray-800" id="sign-seller-company">石材供应商A</p>
+                        <div class="mt-4 w-32 h-20 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                            <span class="text-sm text-gray-400">乙方签字区域</span>
+                        </div>
+                        <div class="mt-2 text-center">
+                            <button class="text-sm text-blue-600 font-bold">添加签字</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 签署说明 -->
+            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                <h3 class="text-sm font-bold text-blue-600 mb-2">签署说明</h3>
+                <ul class="text-sm text-blue-800 space-y-2">
+                    <li>• 双方确认合同内容无误后进行签署</li>
+                    <li>• 签署后合同立即生效</li>
+                    <li>• 合同一式两份，双方各执一份</li>
+                </ul>
+            </div>
+            
+            <!-- 提交按钮 -->
+            <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors" id="submit-contract">
+                提交签署合同
+            </button>
+        </div>
+    </div>
+    
+    <!-- 报价中心界面 -->
+    <div id="quotation-center" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-to-workbench">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">报价中心</h1>
+            </div>
+        </div>
+        
+        <!-- 报价中心内容 -->
+        <div class="p-4">
+            <!-- 公司列表 -->
+            <div id="company-list-section" class="mb-6">
+                <h2 class="text-base font-bold text-gray-800 mb-4">合作公司</h2>
+                <div class="space-y-3" id="quotation-company-list">
+                    <!-- 公司列表项将动态添加 -->
+                </div>
+            </div>
+            
+            <!-- 公司详情 -->
+            <div id="company-detail-section" class="hidden">
+                <!-- 匹配情况 -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">匹配情况</h3>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">匹配状态：</span>
+                        <span class="text-sm font-bold text-green-600" id="match-status">已匹配</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">匹配时间：</span>
+                        <span class="text-sm text-gray-800" id="match-time">2023-12-18</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">匹配分数：</span>
+                        <span class="text-sm font-bold text-yellow-600" id="match-score">92</span>
+                    </div>
+                </div>
+                
+                <!-- 合同签署情况 -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">合同签署情况</h3>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">合同状态：</span>
+                        <span class="text-sm font-bold text-blue-600" id="contract-status">待签署</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">合同编号：</span>
+                        <span class="text-sm text-gray-800" id="contract-number">SC-20231218-001</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">预计签署时间：</span>
+                        <span class="text-sm text-gray-800" id="expected-sign-time">2023-12-20</span>
+                    </div>
+                </div>
+                
+                <!-- 报价信息 -->
+                <div class="bg-white p-4 rounded-lg border border-gray-100 mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-3">报价信息</h3>
+                    
+                    <!-- 甲方报价 -->
+                    <div class="mb-4">
+                        <h4 class="text-xs font-bold text-gray-500 mb-2">甲方（采购方）报价</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">报价金额：</span>
+                            <span class="text-sm font-bold text-gray-800" id="buyer-quote">¥189.05/㎡</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-sm text-gray-600">报价时间：</span>
+                            <span class="text-xs text-gray-500" id="buyer-quote-time">2023-12-18 10:30</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-sm text-gray-600">报价状态：</span>
+                            <span class="text-xs font-bold text-green-600" id="buyer-quote-status">已确认</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 乙方报价 -->
+                    <div class="mb-4">
+                        <h4 class="text-xs font-bold text-gray-500 mb-2">乙方（供应商）报价</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">报价金额：</span>
+                            <span class="text-sm font-bold text-gray-800" id="seller-quote">¥189.05/㎡</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-sm text-gray-600">报价时间：</span>
+                            <span class="text-xs text-gray-500" id="seller-quote-time">2023-12-18 11:00</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-sm text-gray-600">报价状态：</span>
+                            <span class="text-xs font-bold text-yellow-600" id="seller-quote-status">待确认</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 报价操作 -->
+                    <div id="quote-actions" class="mt-4">
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors mb-2" id="update-quote-btn">
+                            更新报价
+                        </button>
+                        <button class="w-full bg-green-600 text-white py-2 rounded-lg font-bold hover:bg-green-700 transition-colors" id="confirm-quote-btn">
+                            确认报价
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 报价历史 -->
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-3">报价历史</h3>
+                    <div class="space-y-2" id="quote-history">
+                        <div class="flex items-start gap-2 text-xs">
+                            <span class="text-gray-400">2023-12-18 11:00</span>
+                            <span class="text-gray-600">乙方更新报价：</span>
+                            <span class="text-gray-800 font-bold">¥189.05/㎡</span>
+                        </div>
+                        <div class="flex items-start gap-2 text-xs">
+                            <span class="text-gray-400">2023-12-18 10:30</span>
+                            <span class="text-gray-600">甲方更新报价：</span>
+                            <span class="text-gray-800 font-bold">¥189.05/㎡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 咨询界面 -->
+    <div id="consult" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-btn">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">咨询小石</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </button>
+                <button class="p-2 bg-gray-100 rounded-full">
+                    <i data-lucide="video" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 聊天界面 -->
+        <div class="p-4 pt-8">
+            <div class="flex items-start gap-3 mb-6">
+                <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=specialist" alt="专员头像" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-gray-100 p-3 rounded-lg rounded-tl-none">
+                    <p class="text-sm text-gray-800">您好！我是小石，有什么可以帮您的吗？</p>
+                    <p class="text-xs text-gray-500 mt-1">10:00</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start justify-end gap-3 mb-6">
+                <div class="bg-blue-600 p-3 rounded-lg rounded-tr-none">
+                    <p class="text-sm text-white">我想咨询一下石材的价格</p>
+                    <p class="text-xs text-blue-200 mt-1">10:01</p>
+                </div>
+                <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="用户头像" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="flex items-start gap-3 mb-6">
+                <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=specialist" alt="专员头像" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-gray-100 p-3 rounded-lg rounded-tl-none">
+                    <p class="text-sm text-gray-800">好的，请问您需要什么类型的石材呢？我们有大理石、花岗岩、岩板等多种选择。</p>
+                    <p class="text-xs text-gray-500 mt-1">10:02</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 输入框 -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+                <input type="text" id="message-input" placeholder="输入消息..." class="flex-1 border border-blue-200 rounded-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="send-btn" class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部导航栏 -->
+    <div class="fixed bottom-0 max-w-md w-full bg-white border-t border-gray-100 px-6 py-3 flex justify-around items-center z-50">
+        <div class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="home" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">首页</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="user" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">专员</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">消息</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="user-circle" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">我</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 text-blue-600" id="nav-workbench">
+            <i data-lucide="briefcase" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">工作台</span>
+        </div>
+    </div>
+    
+    <script>
+        // 确保DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 处理所有Lucide图标，替换为emojis
+            const lucideIcons = {
+                'star': '⭐',
+                'arrow-right': '→',
+                'chevron-right': '→',
+                'x': '✕',
+                'users': '👤',
+                'clock': '📅',
+                'chevron-left': '←',
+                'phone': '📞',
+                'video': '📹',
+                'plus': '+',
+                'send': '📤',
+                'home': '🏠',
+                'user': '👤',
+                'message-square': '💬',
+                'user-circle': '👤',
+                'briefcase': '💼'
+            };
+            
+            // 替换所有Lucide图标
+            document.querySelectorAll('[data-lucide]').forEach(el => {
+                const iconName = el.getAttribute('data-lucide');
+                const emoji = lucideIcons[iconName] || '📌';
+                el.innerHTML = emoji;
+                el.removeAttribute('data-lucide');
+            });
+            
+            // 立即咨询按钮点击事件
+            const consultBtn = document.getElementById('consult-btn');
+            if (consultBtn) {
+                consultBtn.addEventListener('click', function() {
+                    console.log('立即咨询按钮被点击');
+                    document.getElementById('specialist-detail').classList.add('hidden');
+                    document.getElementById('consult').classList.remove('hidden');
+                });
+            }
+            
+            // 专属专员工作台按钮点击事件
+            const workbenchBtn = document.getElementById('workbench-btn');
+            if (workbenchBtn) {
+                workbenchBtn.addEventListener('click', function() {
+                    console.log('专属专员工作台按钮被点击');
+                    document.getElementById('specialist-detail').classList.add('hidden');
+                    document.getElementById('consult').classList.add('hidden');
+                    document.getElementById('workbench').classList.remove('hidden');
+                });
+            }
+            
+            // 返回按钮点击事件
+            const backBtn = document.getElementById('back-btn');
+            if (backBtn) {
+                backBtn.addEventListener('click', function() {
+                    console.log('返回按钮被点击');
+                    document.getElementById('consult').classList.add('hidden');
+                    document.getElementById('specialist-detail').classList.remove('hidden');
+                });
+            }
+            
+            // 底部导航栏点击事件
+            const navWorkbench = document.getElementById('nav-workbench');
+            if (navWorkbench) {
+                navWorkbench.addEventListener('click', function() {
+                    console.log('底部导航栏工作台按钮被点击');
+                    document.getElementById('specialist-detail').classList.add('hidden');
+                    document.getElementById('consult').classList.add('hidden');
+                    document.getElementById('workbench').classList.remove('hidden');
+                });
+            }
+            
+            // 任务项点击事件 - 更改任务状态
+            const taskItems = document.querySelectorAll('.task-item');
+            const pendingDemandCountEl = document.getElementById('pending-demand-count');
+            let pendingDemandCount = parseInt(pendingDemandCountEl.textContent);
+            
+            // 模态框元素
+            const dataOverview = document.getElementById('data-overview');
+            const taskDetailModal = document.getElementById('task-detail-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const closeModal = document.getElementById('close-modal');
+            
+            // 待拆解需求列表
+            const pendingDemandList = [
+                {
+                    id: 1,
+                    title: '万科悦府-外墙花岗岩采购',
+                    status: '待拆解中',
+                    priority: '紧急',
+                    client: '王经理',
+                    date: '2023-10-25'
+                },
+                {
+                    id: 2,
+                    title: '商业中心-地面石材铺装',
+                    status: '待拆解中',
+                    priority: '紧急',
+                    client: '刘总',
+                    date: '2023-10-28'
+                },
+                {
+                    id: 3,
+                    title: '希尔顿酒店-大理石内装',
+                    status: '待拆解中',
+                    priority: '普通',
+                    client: '李总',
+                    date: '2023-10-26'
+                },
+                {
+                    id: 4,
+                    title: '私人别墅-景观石定制',
+                    status: '待拆解中',
+                    priority: '普通',
+                    client: '张女士',
+                    date: '2023-10-27'
+                },
+                {
+                    id: 5,
+                    title: '酒店大堂-背景墙石材',
+                    status: '待拆解中',
+                    priority: '普通',
+                    client: '陈经理',
+                    date: '2023-10-29'
+                }
+            ];
+            
+            // 待执行合同列表
+            const executingContractList = [
+                {
+                    id: 1,
+                    title: '万科城-室内大理石采购',
+                    status: '待执行',
+                    client: '赵经理',
+                    date: '2023-10-20'
+                },
+                {
+                    id: 2,
+                    title: '恒大绿洲-外墙石材工程',
+                    status: '待执行',
+                    client: '钱总',
+                    date: '2023-10-21'
+                },
+                {
+                    id: 3,
+                    title: '碧桂园-景观石材采购',
+                    status: '待执行',
+                    client: '孙经理',
+                    date: '2023-10-22'
+                },
+                {
+                    id: 4,
+                    title: '绿城百合-室内石材装修',
+                    status: '待执行',
+                    client: '李总',
+                    date: '2023-10-23'
+                },
+                {
+                    id: 5,
+                    title: '保利花园-外墙干挂石材',
+                    status: '待执行',
+                    client: '周经理',
+                    date: '2023-10-24'
+                },
+                {
+                    id: 6,
+                    title: '龙湖天街-商业广场石材',
+                    status: '待执行',
+                    client: '吴总',
+                    date: '2023-10-25'
+                },
+                {
+                    id: 7,
+                    title: '融创文旅城-景观石材工程',
+                    status: '待执行',
+                    client: '郑经理',
+                    date: '2023-10-26'
+                },
+                {
+                    id: 8,
+                    title: '华润万象城-室内石材采购',
+                    status: '待执行',
+                    client: '王总',
+                    date: '2023-10-27'
+                }
+            ];
+            
+            // 智能拆解任务列表
+            let intelligentDisassemblyList = [];
+            const intelligentDisassemblyContainer = document.getElementById('intelligent-disassembly-list');
+            
+            // 显示待拆解需求
+            function showPendingDemands() {
+                modalTitle.textContent = '待拆解需求';
+                renderTaskList(pendingDemandList);
+                taskDetailModal.classList.remove('hidden');
+            }
+            
+            // 显示待执行合同
+            function showExecutingContracts() {
+                modalTitle.textContent = '待执行合同';
+                renderTaskList(executingContractList);
+                taskDetailModal.classList.remove('hidden');
+            }
+            
+            // 渲染任务列表
+            function renderTaskList(taskList) {
+                modalContent.innerHTML = '';
+                if (taskList.length === 0) {
+                    modalContent.innerHTML = '<p class="text-center text-gray-500 py-4">暂无任务</p>';
+                    return;
+                }
+                
+                taskList.forEach(task => {
+                    const taskElement = document.createElement('div');
+                    taskElement.className = 'bg-white p-4 rounded-lg border border-gray-100 shadow-sm mb-3 cursor-pointer hover:bg-gray-50 transition-colors';
+                    
+                    // 任务内容
+                    let taskContent = `
+                        <div class="flex items-center gap-2 mb-1">
+                    `;
+                    
+                    // 添加优先级标签
+                    if (task.priority === '紧急') {
+                        taskContent += `<span class="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">紧急</span>`;
+                    }
+                    
+                    taskContent += `
+                            <span class="text-sm font-bold text-gray-800">${task.title}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1">👤 ${task.client}</span>
+                            <span class="flex items-center gap-1">📅 ${task.date}</span>
+                            <span class="task-status text-[9px] bg-green-100 text-green-600 px-2 py-0.5 rounded ml-auto">${task.status}</span>
+                        </div>
+                    `;
+                    
+                    taskElement.innerHTML = taskContent;
+                    
+                    // 添加点击事件，跳转到公司详情
+                    taskElement.addEventListener('click', function() {
+                        showCompanyDetail(task);
+                    });
+                    
+                    modalContent.appendChild(taskElement);
+                });
+                
+                // 重新初始化Lucide图标（如果可用）
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }
+            
+            // 显示公司详情
+            function showCompanyDetail(task) {
+                // 创建公司详情模态框
+                const companyDetailModal = document.createElement('div');
+                companyDetailModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                
+                // 根据任务状态确定按钮文本
+                const isExecutingContract = task.status === '待执行';
+                const buttonText = isExecutingContract ? '进行拟定合同' : '进行拆解';
+                const buttonClass = isExecutingContract ? 'contract-btn' : 'disassemble-btn';
+                
+                // 模态框内容
+                companyDetailModal.innerHTML = `
+                    <div class="bg-white rounded-lg w-full max-w-md max-h-[80vh] overflow-hidden">
+                        <!-- 模态框头部 -->
+                        <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-800">公司详情</h3>
+                            <button class="p-2 rounded-full hover:bg-gray-100 close-modal-btn">
+                                ✕
+                            </button>
+                        </div>
+                        
+                        <!-- 模态框内容 -->
+                        <div class="p-4 overflow-y-auto max-h-[calc(80vh-60px)]">
+                            <!-- 公司信息 -->
+                            <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                                <h4 class="font-bold text-gray-800 mb-2">${task.title}</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">客户名称：</span>
+                                        <span class="text-gray-800">${task.client}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">提交日期：</span>
+                                        <span class="text-gray-800">${task.date}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">优先级：</span>
+                                        <span class="text-red-500 font-bold">${task.priority || '普通'}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">当前状态：</span>
+                                        <span class="text-blue-600 font-bold">${task.status}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 公司详情 -->
+                            <div class="mb-4">
+                                <h4 class="font-bold text-gray-800 mb-2">公司介绍</h4>
+                                <p class="text-sm text-gray-600">这是${task.client}的公司详情，包括公司规模、业务范围、联系方式等信息。</p>
+                            </div>
+                            
+                            <!-- 操作按钮 -->
+                            <div class="flex gap-3">
+                                <button class="flex-1 bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors ${buttonClass}" data-task-id="${task.id}">
+                                    ${buttonText}
+                                </button>
+                                <button class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg font-bold hover:bg-gray-300 transition-colors cancel-btn">
+                                    取消
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加到页面
+                document.body.appendChild(companyDetailModal);
+                
+                // 绑定关闭模态框事件
+                const closeBtns = companyDetailModal.querySelectorAll('.close-modal-btn, .cancel-btn');
+                closeBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        companyDetailModal.remove();
+                    });
+                });
+                
+                // 绑定操作按钮事件
+                const actionBtn = companyDetailModal.querySelector(`.${buttonClass}`);
+                actionBtn.addEventListener('click', function() {
+                    const taskId = parseInt(this.getAttribute('data-task-id'));
+                    handleDisassemble(taskId);
+                });
+            }
+            
+            // 渲染智能拆解任务列表
+            function renderIntelligentDisassemblyList() {
+                intelligentDisassemblyContainer.innerHTML = '';
+                if (intelligentDisassemblyList.length === 0) {
+                    intelligentDisassemblyContainer.innerHTML = '<p class="text-center text-gray-500 py-4">暂无智能拆解任务</p>';
+                    return;
+                }
+                
+                intelligentDisassemblyList.forEach(task => {
+                    const taskElement = document.createElement('div');
+                    taskElement.className = 'bg-white p-4 rounded-lg border border-gray-100 shadow-sm';
+                    
+                    // 任务内容
+                    let taskContent = `
+                        <div class="flex items-center justify-between mb-1">
+                            <div class="flex items-center gap-2">
+                    `;
+                    
+                    // 添加优先级标签
+                    if (task.priority === '紧急') {
+                        taskContent += `<span class="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded font-bold uppercase">紧急</span>`;
+                    }
+                    
+                    taskContent += `
+                                <span class="text-sm font-bold text-gray-800">${task.title}</span>
+                            </div>
+                            <button class="confirm-disassembly-btn bg-green-100 text-green-600 text-[9px] px-2 py-0.5 rounded ml-auto" data-task-id="${task.id}">确认拆解</button>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> ${task.client}</span>
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> ${task.date}</span>
+                            <span class="task-status text-[9px] bg-green-100 text-green-600 px-2 py-0.5 rounded ml-auto">${task.status}</span>
+                        </div>
+                    `;
+                    
+                    taskElement.innerHTML = taskContent;
+                    intelligentDisassemblyContainer.appendChild(taskElement);
+                });
+                
+                // 重新初始化Lucide图标（如果可用）
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+                
+                // 绑定确认拆解按钮点击事件
+                const confirmDisassemblyBtns = intelligentDisassemblyContainer.querySelectorAll('.confirm-disassembly-btn');
+                confirmDisassemblyBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const taskId = parseInt(this.getAttribute('data-task-id'));
+                        // 跳转到公司匹配界面
+                        document.getElementById('workbench').classList.add('hidden');
+                        document.getElementById('company-matching').classList.remove('hidden');
+                    });
+                });
+            }
+            
+            // 处理拆解操作
+            function handleDisassemble(taskId) {
+                // 从待拆解需求列表中找到任务
+                const taskIndex = pendingDemandList.findIndex(task => task.id === taskId);
+                if (taskIndex !== -1) {
+                    // 获取任务
+                    const task = pendingDemandList[taskIndex];
+                    
+                    // 更新任务状态为"确认拆解"
+                    task.status = '确认拆解';
+                    
+                    // 将任务从待拆解需求列表移除
+                    pendingDemandList.splice(taskIndex, 1);
+                    
+                    // 更新待拆解需求数量
+                    pendingDemandCount--;
+                    pendingDemandCountEl.textContent = pendingDemandCount;
+                    
+                    // 将任务添加到智能拆解任务列表
+                    intelligentDisassemblyList.push(task);
+                    
+                    // 重新渲染智能拆解任务列表
+                    renderIntelligentDisassemblyList();
+                    
+                    console.log(`任务 ${taskId} 已添加到智能拆解`);
+                }
+                
+                // 关闭所有模态框，包括所有相关模态框元素
+                document.querySelectorAll('.fixed').forEach(modal => {
+                    // 只移除模态框相关元素，保留底部导航栏
+                    if (!modal.matches('#workbench .fixed') && !modal.matches('.fixed.bottom-0')) {
+                        modal.remove();
+                    }
+                });
+                
+                // 跳转到公司匹配界面
+                document.getElementById('workbench').classList.add('hidden');
+                document.getElementById('company-matching').classList.remove('hidden');
+            }
+            
+            // 关闭模态框
+            function hideModal() {
+                taskDetailModal.classList.add('hidden');
+            }
+            
+            // 任务项点击事件 - 更改任务状态
+            taskItems.forEach(taskItem => {
+                taskItem.addEventListener('click', function() {
+                    const taskId = this.getAttribute('data-task-id');
+                    const statusElement = this.querySelector('.task-status');
+                    if (statusElement && statusElement.textContent.trim() === '待处理') {
+                        statusElement.textContent = '待拆解中';
+                        statusElement.className = 'task-status text-[9px] bg-blue-100 text-blue-600 px-2 py-0.5 rounded ml-auto';
+                        console.log(`任务 ${taskId} 状态已更改为：待拆解中`);
+                        
+                        // 更新待拆解需求数量
+                        pendingDemandCount++;
+                        pendingDemandCountEl.textContent = pendingDemandCount;
+                        
+                        // 更新待拆解需求列表
+                        const originalTask = Array.from(taskItems).find(item => item.dataset.taskId === taskId);
+                        if (originalTask) {
+                            const taskTitle = originalTask.querySelector('.text-sm.font-bold.text-gray-800').textContent;
+                            const taskPriority = originalTask.querySelector('.bg-red-500') ? '紧急' : '普通';
+                            const taskClient = originalTask.querySelector('.flex.items-center.gap-1:nth-of-type(1) span:last-child').textContent;
+                            const taskDate = originalTask.querySelector('.flex.items-center.gap-1:nth-of-type(2) span:last-child').textContent;
+                            
+                            pendingDemandList.push({
+                                id: parseInt(taskId),
+                                title: taskTitle,
+                                status: '待拆解中',
+                                priority: taskPriority,
+                                client: taskClient,
+                                date: taskDate
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // 数据概览点击事件
+            if (dataOverview) {
+                dataOverview.addEventListener('click', function(e) {
+                    if (e.target.closest('#pending-demands') || e.target.closest('#pending-demand-count')) {
+                        showPendingDemands();
+                    } else if (e.target.closest('#executing-contracts')) {
+                        showExecutingContracts();
+                    }
+                });
+            }
+            
+            // 初始化智能拆解任务列表
+            renderIntelligentDisassemblyList();
+            
+            // 关闭模态框事件
+            if (closeModal) {
+                closeModal.addEventListener('click', hideModal);
+            }
+            
+            // 查看全部智能拆解任务点击事件
+            const viewAllIntelligentDisassembly = document.getElementById('view-all-intelligent-disassembly');
+            if (viewAllIntelligentDisassembly) {
+                viewAllIntelligentDisassembly.addEventListener('click', function() {
+                    modalTitle.textContent = '智能拆解任务';
+                    renderTaskList(intelligentDisassemblyList);
+                    taskDetailModal.classList.remove('hidden');
+                });
+            }
+            
+            // 核心工具链智能拆解点击事件
+            const coreIntelligentDisassembly = document.getElementById('core-intelligent-disassembly');
+            if (coreIntelligentDisassembly) {
+                coreIntelligentDisassembly.addEventListener('click', function() {
+                    modalTitle.textContent = '智能拆解任务';
+                    renderTaskList(intelligentDisassemblyList);
+                    taskDetailModal.classList.remove('hidden');
+                });
+            }
+            
+            // 核心工具链报价中心点击事件
+            const coreQuotationCenter = document.getElementById('core-quotation-center');
+            if (coreQuotationCenter) {
+                coreQuotationCenter.addEventListener('click', function() {
+                    // 跳转到报价中心界面
+                    document.getElementById('workbench').classList.add('hidden');
+                    document.getElementById('quotation-center').classList.remove('hidden');
+                    // 渲染公司列表
+                    renderQuotationCompanyList();
+                });
+            }
+            
+            // 核心工具链商机撮合点击事件
+            const coreBusinessMatching = document.getElementById('core-business-matching');
+            if (coreBusinessMatching) {
+                coreBusinessMatching.addEventListener('click', function() {
+                    // 跳转到商机撮合界面
+                    document.getElementById('workbench').classList.add('hidden');
+                    document.getElementById('business-matching').classList.remove('hidden');
+                    // 渲染商机列表
+                    renderBusinessOpportunityList();
+                });
+            }
+            
+            // 核心工具链履约订单点击事件
+            const corePerformanceOrders = document.getElementById('core-performance-orders');
+            if (corePerformanceOrders) {
+                corePerformanceOrders.addEventListener('click', function() {
+                    // 跳转到履约订单界面
+                    document.getElementById('workbench').classList.add('hidden');
+                    document.getElementById('fulfillment-orders').classList.remove('hidden');
+                    // 渲染履约订单列表
+                    renderFulfillmentOrderList();
+                });
+            }
+            
+            // 商机撮合相关功能
+            
+            // 样本商机数据
+            const businessOpportunities = [
+                {
+                    id: 1,
+                    name: '万科城-室内大理石采购',
+                    status: '待撮合',
+                    publishTime: '2023-12-18',
+                    material: '大理石',
+                    quantity: '1000㎡',
+                    budget: '180-200元/㎡',
+                    deliveryTime: '2024-01-15',
+                    matchedSuppliers: [
+                        { id: 1, name: '石材供应商A', matchScore: 92, status: '已匹配' },
+                        { id: 2, name: '石材供应商B', matchScore: 88, status: '已匹配' },
+                        { id: 3, name: '石材供应商C', matchScore: 85, status: '待匹配' }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: '恒大绿洲-外墙石材工程',
+                    status: '已撮合',
+                    publishTime: '2023-12-17',
+                    material: '花岗岩',
+                    quantity: '5000㎡',
+                    budget: '150-180元/㎡',
+                    deliveryTime: '2024-02-01',
+                    matchedSuppliers: [
+                        { id: 4, name: '石材供应商D', matchScore: 90, status: '已匹配' },
+                        { id: 5, name: '石材供应商E', matchScore: 86, status: '已匹配' }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: '碧桂园-景观石材采购',
+                    status: '待撮合',
+                    publishTime: '2023-12-19',
+                    material: '青石',
+                    quantity: '2000㎡',
+                    budget: '120-150元/㎡',
+                    deliveryTime: '2024-01-30',
+                    matchedSuppliers: [
+                        { id: 6, name: '石材供应商F', matchScore: 89, status: '待匹配' },
+                        { id: 7, name: '石材供应商G', matchScore: 84, status: '待匹配' }
+                    ]
+                }
+            ];
+            
+            // 渲染商机列表
+            function renderBusinessOpportunityList() {
+                const businessList = document.getElementById('business-opportunity-list');
+                businessList.innerHTML = '';
+                
+                businessOpportunities.forEach(business => {
+                    const businessItem = document.createElement('div');
+                    businessItem.className = 'bg-white p-4 rounded-lg border border-gray-100 shadow-sm cursor-pointer hover:bg-blue-50 transition-colors';
+                    businessItem.dataset.businessId = business.id;
+                    
+                    const statusColor = business.status === '已撮合' ? 'text-green-600' : 'text-blue-600';
+                    
+                    businessItem.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-gray-800">${business.name}</span>
+                            <span class="text-xs font-bold ${statusColor}">${business.status}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span>发布时间: ${business.publishTime}</span>
+                            <span>匹配供应商: ${business.matchedSuppliers.length}</span>
+                        </div>
+                    `;
+                    
+                    businessList.appendChild(businessItem);
+                });
+                
+                // 添加商机点击事件
+                const businessItems = businessList.querySelectorAll('.bg-white.p-4.rounded-lg.border.border-gray-100.shadow-sm');
+                businessItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        const businessId = parseInt(this.dataset.businessId);
+                        showBusinessOpportunityDetail(businessId);
+                    });
+                });
+            }
+            
+            // 显示商机详情
+            function showBusinessOpportunityDetail(businessId) {
+                const business = businessOpportunities.find(b => b.id === businessId);
+                if (!business) return;
+                
+                // 更新商机基本信息
+                document.getElementById('business-name').textContent = business.name;
+                document.getElementById('business-status').textContent = business.status;
+                document.getElementById('business-publish-time').textContent = business.publishTime;
+                
+                // 更新需求详情
+                document.getElementById('business-material').textContent = business.material;
+                document.getElementById('business-quantity').textContent = business.quantity;
+                document.getElementById('business-budget').textContent = business.budget;
+                document.getElementById('business-delivery-time').textContent = business.deliveryTime;
+                
+                // 更新匹配供应商
+                const matchedSuppliers = document.getElementById('matched-suppliers');
+                matchedSuppliers.innerHTML = '';
+                
+                business.matchedSuppliers.forEach(supplier => {
+                    const supplierItem = document.createElement('div');
+                    supplierItem.className = 'bg-gray-50 p-3 rounded-lg border border-gray-100';
+                    
+                    const supplierStatusColor = supplier.status === '已匹配' ? 'text-green-600' : 'text-yellow-600';
+                    
+                    supplierItem.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-gray-800">${supplier.name}</span>
+                            <span class="text-xs font-bold ${supplierStatusColor}">${supplier.status}</span>
+                        </div>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs text-gray-500">匹配分数: ${supplier.matchScore}</span>
+                        </div>
+                    `;
+                    
+                    matchedSuppliers.appendChild(supplierItem);
+                });
+                
+                // 显示商机详情区域
+                document.getElementById('business-list-section').classList.add('hidden');
+                document.getElementById('business-detail-section').classList.remove('hidden');
+            }
+            
+            // 返回工作台按钮点击事件（商机撮合）
+            const backToBusinessWorkbench = document.getElementById('back-to-business-workbench');
+            if (backToBusinessWorkbench) {
+                backToBusinessWorkbench.addEventListener('click', function() {
+                    const businessDetailSection = document.getElementById('business-detail-section');
+                    const businessListSection = document.getElementById('business-list-section');
+                    
+                    // 如果详情区域可见，则返回列表区域
+                    if (!businessDetailSection.classList.contains('hidden')) {
+                        businessDetailSection.classList.add('hidden');
+                        businessListSection.classList.remove('hidden');
+                    } else {
+                        // 否则返回工作台
+                        document.getElementById('business-matching').classList.add('hidden');
+                        document.getElementById('workbench').classList.remove('hidden');
+                    }
+                });
+            }
+            
+            // 履约订单相关功能
+            
+            // 样本履约订单数据
+            const fulfillmentOrders = [
+                {
+                    id: 1,
+                    name: '万科城-室内大理石采购',
+                    status: '已下单',
+                    orderNumber: 'SC-20231218-001',
+                    supplier: '石材供应商A',
+                    amount: '189.05元/㎡',
+                    quantity: '1000㎡',
+                    totalAmount: '189050元',
+                    createTime: '2023-12-18'
+                },
+                {
+                    id: 2,
+                    name: '恒大绿洲-外墙石材工程',
+                    status: '已发货',
+                    orderNumber: 'SC-20231217-001',
+                    supplier: '石材供应商D',
+                    amount: '175.00元/㎡',
+                    quantity: '5000㎡',
+                    totalAmount: '875000元',
+                    createTime: '2023-12-17'
+                },
+                {
+                    id: 3,
+                    name: '碧桂园-景观石材采购',
+                    status: '已完成',
+                    orderNumber: 'SC-20231216-001',
+                    supplier: '石材供应商F',
+                    amount: '145.00元/㎡',
+                    quantity: '2000㎡',
+                    totalAmount: '290000元',
+                    createTime: '2023-12-16'
+                }
+            ];
+            
+            // 渲染履约订单列表
+            function renderFulfillmentOrderList() {
+                const orderList = document.getElementById('fulfillment-order-list');
+                orderList.innerHTML = '';
+                
+                fulfillmentOrders.forEach(order => {
+                    const orderItem = document.createElement('div');
+                    orderItem.className = 'bg-white p-4 rounded-lg border border-gray-100 shadow-sm cursor-pointer hover:bg-blue-50 transition-colors';
+                    orderItem.dataset.orderId = order.id;
+                    
+                    let statusColor = 'text-blue-600';
+                    if (order.status === '已发货') {
+                        statusColor = 'text-yellow-600';
+                    } else if (order.status === '已完成') {
+                        statusColor = 'text-green-600';
+                    }
+                    
+                    orderItem.innerHTML = `
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-bold text-gray-800">${order.name}</span>
+                            <span class="text-xs font-bold ${statusColor}">${order.status}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">订单编号:</span>
+                                <span class="text-gray-800">${order.orderNumber}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">供应商:</span>
+                                <span class="text-gray-800">${order.supplier}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">单价:</span>
+                                <span class="text-gray-800">${order.amount}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">数量:</span>
+                                <span class="text-gray-800">${order.quantity}</span>
+                            </div>
+                            <div class="col-span-2 flex justify-between mt-1">
+                                <span class="text-gray-500">总金额:</span>
+                                <span class="text-gray-800 font-bold">${order.totalAmount}</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs text-gray-500">创建时间: ${order.createTime}</span>
+                        </div>
+                    `;
+                    
+                    orderList.appendChild(orderItem);
+                });
+                
+                // 添加订单点击事件
+                const orderItems = orderList.querySelectorAll('.bg-white.p-4.rounded-lg.border.border-gray-100.shadow-sm');
+                orderItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        const orderId = parseInt(this.dataset.orderId);
+                        showOrderDetail(orderId);
+                    });
+                });
+            }
+            
+            // 显示订单详情
+            function showOrderDetail(orderId) {
+                const order = fulfillmentOrders.find(o => o.id === orderId);
+                if (!order) return;
+                
+                // 更新订单基本信息
+                document.getElementById('order-detail-name').textContent = order.name;
+                document.getElementById('order-detail-status').textContent = order.status;
+                document.getElementById('order-detail-number').textContent = order.orderNumber;
+                document.getElementById('order-detail-time').textContent = order.createTime;
+                
+                // 更新供应商信息
+                document.getElementById('order-detail-supplier').textContent = order.supplier;
+                
+                // 更新订单金额信息
+                document.getElementById('order-detail-amount').textContent = order.amount;
+                document.getElementById('order-detail-quantity').textContent = order.quantity;
+                document.getElementById('order-detail-total').textContent = order.totalAmount;
+                
+                // 更新状态颜色
+                const statusElement = document.getElementById('order-detail-status');
+                let statusColor = 'text-blue-600';
+                if (order.status === '已发货') {
+                    statusColor = 'text-yellow-600';
+                } else if (order.status === '已完成') {
+                    statusColor = 'text-green-600';
+                }
+                statusElement.className = `text-sm font-bold ${statusColor}`;
+                
+                // 显示订单详情区域
+                document.getElementById('order-list-section').classList.add('hidden');
+                document.getElementById('order-detail-section').classList.remove('hidden');
+            }
+            
+            // 返回工作台按钮点击事件（履约订单）
+            const backToFulfillmentWorkbench = document.getElementById('back-to-fulfillment-workbench');
+            if (backToFulfillmentWorkbench) {
+                backToFulfillmentWorkbench.addEventListener('click', function() {
+                    const orderDetailSection = document.getElementById('order-detail-section');
+                    const orderListSection = document.getElementById('order-list-section');
+                    
+                    // 如果详情区域可见，则返回列表区域
+                    if (!orderDetailSection.classList.contains('hidden')) {
+                        orderDetailSection.classList.add('hidden');
+                        orderListSection.classList.remove('hidden');
+                    } else {
+                        // 否则返回工作台
+                        document.getElementById('fulfillment-orders').classList.add('hidden');
+                        document.getElementById('workbench').classList.remove('hidden');
+                    }
+                });
+            }
+            
+            // 报价中心相关功能
+            
+            // 样本公司数据
+            const quotationCompanies = [
+                {
+                    id: 1,
+                    name: '石材供应商A',
+                    matchStatus: '已匹配',
+                    matchTime: '2023-12-18',
+                    matchScore: 92,
+                    contractStatus: '待签署',
+                    contractNumber: 'SC-20231218-001',
+                    expectedSignTime: '2023-12-20',
+                    buyerQuote: 189.05,
+                    buyerQuoteTime: '2023-12-18 10:30',
+                    buyerQuoteStatus: '已确认',
+                    sellerQuote: 189.05,
+                    sellerQuoteTime: '2023-12-18 11:00',
+                    sellerQuoteStatus: '待确认',
+                    quoteHistory: [
+                        { time: '2023-12-18 11:00', party: '乙方', action: '更新报价', price: 189.05 },
+                        { time: '2023-12-18 10:30', party: '甲方', action: '更新报价', price: 189.05 }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: '石材供应商B',
+                    matchStatus: '已匹配',
+                    matchTime: '2023-12-17',
+                    matchScore: 88,
+                    contractStatus: '已签署',
+                    contractNumber: 'SC-20231217-001',
+                    expectedSignTime: '2023-12-17',
+                    buyerQuote: 195.02,
+                    buyerQuoteTime: '2023-12-17 15:20',
+                    buyerQuoteStatus: '已确认',
+                    sellerQuote: 195.02,
+                    sellerQuoteTime: '2023-12-17 16:00',
+                    sellerQuoteStatus: '已确认',
+                    quoteHistory: [
+                        { time: '2023-12-17 16:00', party: '乙方', action: '确认报价', price: 195.02 },
+                        { time: '2023-12-17 15:30', party: '乙方', action: '更新报价', price: 195.02 },
+                        { time: '2023-12-17 15:20', party: '甲方', action: '更新报价', price: 195.02 }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: '石材供应商C',
+                    matchStatus: '匹配中',
+                    matchTime: '2023-12-19',
+                    matchScore: 75,
+                    contractStatus: '未生成',
+                    contractNumber: '',
+                    expectedSignTime: '',
+                    buyerQuote: 0,
+                    buyerQuoteTime: '',
+                    buyerQuoteStatus: '未报价',
+                    sellerQuote: 0,
+                    sellerQuoteTime: '',
+                    sellerQuoteStatus: '未报价',
+                    quoteHistory: []
+                }
+            ];
+            
+            // 当前选中的公司ID
+            let currentCompanyId = null;
+            
+            // 渲染报价中心公司列表
+            function renderQuotationCompanyList() {
+                const companyList = document.getElementById('quotation-company-list');
+                companyList.innerHTML = '';
+                
+                quotationCompanies.forEach(company => {
+                    const companyItem = document.createElement('div');
+                    companyItem.className = 'bg-white p-4 rounded-lg border border-gray-100 shadow-sm cursor-pointer hover:bg-blue-50 transition-colors';
+                    companyItem.dataset.companyId = company.id;
+                    
+                    const statusColor = company.contractStatus === '已签署' ? 'text-green-600' : company.contractStatus === '待签署' ? 'text-blue-600' : 'text-yellow-600';
+                    
+                    companyItem.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-gray-800">${company.name}</span>
+                            <span class="text-xs font-bold ${statusColor}">${company.contractStatus}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 mt-2">
+                            <span>匹配分数: ${company.matchScore}</span>
+                            <span>${company.matchStatus}</span>
+                        </div>
+                    `;
+                    
+                    companyList.appendChild(companyItem);
+                });
+                
+                // 添加公司点击事件
+                const companyItems = companyList.querySelectorAll('.bg-white.p-4.rounded-lg.border.border-gray-100.shadow-sm');
+                companyItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        const companyId = parseInt(this.dataset.companyId);
+                        showQuotationCompanyDetail(companyId);
+                    });
+                });
+            }
+            
+            // 显示公司报价详情
+            function showQuotationCompanyDetail(companyId) {
+                const company = quotationCompanies.find(c => c.id === companyId);
+                if (!company) return;
+                
+                // 保存当前公司ID
+                currentCompanyId = companyId;
+                
+                // 更新匹配情况
+                document.getElementById('match-status').textContent = company.matchStatus;
+                document.getElementById('match-time').textContent = company.matchTime;
+                document.getElementById('match-score').textContent = company.matchScore;
+                
+                // 更新合同签署情况
+                document.getElementById('contract-status').textContent = company.contractStatus;
+                document.getElementById('contract-number').textContent = company.contractNumber || '无';
+                document.getElementById('expected-sign-time').textContent = company.expectedSignTime || '无';
+                
+                // 更新报价信息
+                document.getElementById('buyer-quote').textContent = company.buyerQuote > 0 ? `¥${company.buyerQuote.toFixed(2)}/㎡` : '未报价';
+                document.getElementById('buyer-quote-time').textContent = company.buyerQuoteTime || '无';
+                document.getElementById('buyer-quote-status').textContent = company.buyerQuoteStatus;
+                
+                document.getElementById('seller-quote').textContent = company.sellerQuote > 0 ? `¥${company.sellerQuote.toFixed(2)}/㎡` : '未报价';
+                document.getElementById('seller-quote-time').textContent = company.sellerQuoteTime || '无';
+                document.getElementById('seller-quote-status').textContent = company.sellerQuoteStatus;
+                
+                // 更新报价历史
+                const quoteHistory = document.getElementById('quote-history');
+                quoteHistory.innerHTML = '';
+                
+                if (company.quoteHistory.length === 0) {
+                    quoteHistory.innerHTML = '<p class="text-xs text-gray-500 text-center py-2">暂无报价历史</p>';
+                } else {
+                    company.quoteHistory.forEach(history => {
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'flex items-start gap-2 text-xs';
+                        historyItem.innerHTML = `
+                            <span class="text-gray-400">${history.time}</span>
+                            <span class="text-gray-600">${history.party}${history.action}：</span>
+                            <span class="text-gray-800 font-bold">¥${history.price.toFixed(2)}/㎡</span>
+                        `;
+                        quoteHistory.appendChild(historyItem);
+                    });
+                }
+                
+                // 显示公司详情区域
+                document.getElementById('company-list-section').classList.add('hidden');
+                document.getElementById('company-detail-section').classList.remove('hidden');
+            }
+            
+            // 更新报价金额和状态
+            function updateQuoteAmount(companyId, newPrice) {
+                const company = quotationCompanies.find(c => c.id === companyId);
+                if (!company) return;
+                
+                // 获取当前时间
+                const now = new Date();
+                const currentTime = now.toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+                
+                // 更新甲方报价（这里假设当前用户是甲方，实际应用中可能需要根据用户角色判断）
+                company.buyerQuote = newPrice;
+                company.buyerQuoteTime = currentTime;
+                
+                // 将双方报价状态改为"未确认"
+                company.buyerQuoteStatus = '未确认';
+                company.sellerQuoteStatus = '未确认';
+                
+                // 添加到报价历史
+                company.quoteHistory.unshift({
+                    time: currentTime,
+                    party: '甲方',
+                    action: '更新报价',
+                    price: newPrice
+                });
+                
+                // 更新界面显示
+                showQuotationCompanyDetail(companyId);
+            }
+            
+            // 返回工作台按钮点击事件
+            const backToWorkbench = document.getElementById('back-to-workbench');
+            if (backToWorkbench) {
+                backToWorkbench.addEventListener('click', function() {
+                    const companyDetailSection = document.getElementById('company-detail-section');
+                    const companyListSection = document.getElementById('company-list-section');
+                    
+                    // 如果详情区域可见，则返回列表区域
+                    if (!companyDetailSection.classList.contains('hidden')) {
+                        companyDetailSection.classList.add('hidden');
+                        companyListSection.classList.remove('hidden');
+                    } else {
+                        // 否则返回工作台
+                        document.getElementById('quotation-center').classList.add('hidden');
+                        document.getElementById('workbench').classList.remove('hidden');
+                    }
+                });
+            }
+            
+            // 更新报价模态框相关元素
+            const updateQuoteModal = document.getElementById('update-quote-modal');
+            const newQuoteInput = document.getElementById('new-quote-input');
+            const closeUpdateModal = document.getElementById('close-update-modal');
+            const cancelUpdateBtn = document.getElementById('cancel-update-btn');
+            const confirmUpdateBtn = document.getElementById('confirm-update-btn');
+            
+            // 更新报价按钮点击事件
+            const updateQuoteBtn = document.getElementById('update-quote-btn');
+            if (updateQuoteBtn) {
+                updateQuoteBtn.addEventListener('click', function() {
+                    // 显示更新报价模态框
+                    updateQuoteModal.classList.remove('hidden');
+                    // 清空输入框
+                    newQuoteInput.value = '';
+                    // 聚焦输入框
+                    newQuoteInput.focus();
+                });
+            }
+            
+            // 关闭更新报价模态框
+            function closeQuoteModal() {
+                updateQuoteModal.classList.add('hidden');
+            }
+            
+            // 关闭按钮点击事件
+            if (closeUpdateModal) {
+                closeUpdateModal.addEventListener('click', closeQuoteModal);
+            }
+            
+            // 取消更新按钮点击事件
+            if (cancelUpdateBtn) {
+                cancelUpdateBtn.addEventListener('click', closeQuoteModal);
+            }
+            
+            // 确认更新按钮点击事件
+            if (confirmUpdateBtn) {
+                confirmUpdateBtn.addEventListener('click', function() {
+                    const newPrice = newQuoteInput.value;
+                    if (newPrice && !isNaN(parseFloat(newPrice))) {
+                        const price = parseFloat(newPrice);
+                        console.log('更新报价：', price);
+                        
+                        // 更新报价金额和状态
+                        if (currentCompanyId) {
+                            updateQuoteAmount(currentCompanyId, price);
+                        }
+                        
+                        // 关闭模态框
+                        closeQuoteModal();
+                        
+                        // 显示更新成功信息
+                        alert(`报价已更新为：¥${price.toFixed(2)}/㎡`);
+                    } else {
+                        alert('请输入有效的报价金额！');
+                    }
+                });
+            }
+            
+            // 点击模态框外部关闭
+            if (updateQuoteModal) {
+                updateQuoteModal.addEventListener('click', function(e) {
+                    if (e.target === updateQuoteModal) {
+                        closeQuoteModal();
+                    }
+                });
+            }
+            
+            // 确认报价按钮点击事件
+            const confirmQuoteBtn = document.getElementById('confirm-quote-btn');
+            if (confirmQuoteBtn) {
+                confirmQuoteBtn.addEventListener('click', function() {
+                    if (!currentCompanyId) {
+                        alert('请先选择一个公司！');
+                        return;
+                    }
+                    
+                    const company = quotationCompanies.find(c => c.id === currentCompanyId);
+                    if (!company) {
+                        alert('公司不存在！');
+                        return;
+                    }
+                    
+                    // 获取当前时间
+                    const now = new Date();
+                    const currentTime = now.toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+                    
+                    // 更新甲方报价状态为"已确认"
+                    company.buyerQuoteStatus = '已确认';
+                    
+                    // 添加到报价历史
+                    company.quoteHistory.unshift({
+                        time: currentTime,
+                        party: '甲方',
+                        action: '确认报价',
+                        price: company.buyerQuote
+                    });
+                    
+                    // 如果双方都已确认，更新合同状态为"已签署"
+                    if (company.buyerQuoteStatus === '已确认' && company.sellerQuoteStatus === '已确认') {
+                        company.contractStatus = '已签署';
+                    }
+                    
+                    // 更新界面显示
+                    showQuotationCompanyDetail(currentCompanyId);
+                    
+                    alert('报价已确认！');
+                    console.log('甲方确认报价');
+                });
+            }
+            
+            // 返回工作台按钮点击事件
+            const backToDisassembly = document.getElementById('back-to-disassembly');
+            if (backToDisassembly) {
+                backToDisassembly.addEventListener('click', function() {
+                    document.getElementById('company-matching').classList.add('hidden');
+                    document.getElementById('workbench').classList.remove('hidden');
+                });
+            }
+            
+            // 品种偏好按钮切换功能
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('#company-matching button.bg-blue-600, #company-matching button.bg-gray-100')) {
+                    const buttons = document.querySelectorAll('#company-matching button.bg-blue-600, #company-matching button.bg-gray-100');
+                    buttons.forEach(btn => {
+                        btn.className = 'bg-gray-100 text-gray-800 text-sm px-4 py-2 rounded-full';
+                    });
+                    e.target.className = 'bg-blue-600 text-white text-sm px-4 py-2 rounded-full';
+                }
+            });
+            
+            // 处理墙合确定功能
+            function handleWallMatching(companyName, price) {
+                // 保存当前选择的供应商信息
+                console.log('进行墙合确定:', { companyName, price });
+                
+                // 更新合同签署界面的乙方公司名称
+                document.getElementById('seller-company').textContent = companyName;
+                document.getElementById('sign-seller-company').textContent = companyName;
+                
+                // 复制甲方公司名称到签署界面
+                const buyerCompany = document.getElementById('buyer-company').textContent;
+                document.getElementById('sign-buyer-company').textContent = buyerCompany;
+                
+                // 更新合同价格
+                const priceElement = document.querySelector('#contract-draft .space-y-4 .bg-white p span.font-bold');
+                if (priceElement) {
+                    priceElement.textContent = `¥${price}/㎡`;
+                }
+                
+                // 跳转到合同签署界面，跳过合同拟定界面
+                document.getElementById('company-matching').classList.add('hidden');
+                document.getElementById('contract-sign').classList.remove('hidden');
+            }
+            
+            // 返回匹配界面按钮点击事件
+            const backToMatching = document.getElementById('back-to-matching');
+            if (backToMatching) {
+                backToMatching.addEventListener('click', function() {
+                    document.getElementById('contract-draft').classList.add('hidden');
+                    document.getElementById('company-matching').classList.remove('hidden');
+                });
+            }
+            
+            // 确认拟定合同按钮点击事件
+            const confirmDraft = document.getElementById('confirm-draft');
+            if (confirmDraft) {
+                confirmDraft.addEventListener('click', function() {
+                    // 复制甲方公司名称到签署界面
+                    const buyerCompany = document.getElementById('buyer-company').textContent;
+                    document.getElementById('sign-buyer-company').textContent = buyerCompany;
+                    
+                    // 跳转到合同签署界面
+                    document.getElementById('contract-draft').classList.add('hidden');
+                    document.getElementById('contract-sign').classList.remove('hidden');
+                });
+            }
+            
+            // 取消拟定合同按钮点击事件
+            const cancelDraft = document.getElementById('cancel-draft');
+            if (cancelDraft) {
+                cancelDraft.addEventListener('click', function() {
+                    document.getElementById('contract-draft').classList.add('hidden');
+                    document.getElementById('company-matching').classList.remove('hidden');
+                });
+            }
+            
+            // 返回匹配界面按钮点击事件（从签署界面）
+            const backToDraft = document.getElementById('back-to-draft');
+            if (backToDraft) {
+                backToDraft.addEventListener('click', function() {
+                    document.getElementById('contract-sign').classList.add('hidden');
+                    document.getElementById('company-matching').classList.remove('hidden');
+                });
+            }
+            
+            // 提交签署合同按钮点击事件
+            const submitContract = document.getElementById('submit-contract');
+            if (submitContract) {
+                submitContract.addEventListener('click', function() {
+                    alert('合同签署成功！');
+                    // 可以添加更多逻辑，如跳转到成功页面或工作台
+                    document.getElementById('contract-sign').classList.add('hidden');
+                    document.getElementById('workbench').classList.remove('hidden');
+                });
+            }
+            
+            // 立即开始AI匹配按钮点击事件 - 事件委托方式
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('#start-ai-matching')) {
+                    // 获取用户输入
+                    const materialPreference = document.querySelector('#company-matching button.bg-blue-600')?.textContent || '大理石';
+                    const areaInput = document.getElementById('area-input');
+                    const budgetInput = document.getElementById('budget-input');
+                    
+                    // 获取输入值并添加默认值
+                    const area = areaInput?.value || '11';
+                    const budget = budgetInput?.value || '199';
+                    
+                    console.log('开始AI匹配：', {
+                        materialPreference,
+                        area,
+                        budget
+                    });
+                    
+                    // 模拟匹配结果数据
+                    const matchingResults = [
+                        {
+                            id: 1,
+                            company: '石材供应商A',
+                            material: materialPreference,
+                            price: (parseInt(budget) * 0.95).toFixed(2),
+                            rating: 4.8,
+                            distance: 12,
+                            experience: '10年'
+                        },
+                        {
+                            id: 2,
+                            company: '石材供应商B',
+                            material: materialPreference,
+                            price: (parseInt(budget) * 0.98).toFixed(2),
+                            rating: 4.7,
+                            distance: 8,
+                            experience: '8年'
+                        },
+                        {
+                            id: 3,
+                            company: '石材供应商C',
+                            material: materialPreference,
+                            price: (parseInt(budget) * 1.02).toFixed(2),
+                            rating: 4.9,
+                            distance: 15,
+                            experience: '15年'
+                        }
+                    ];
+                    
+                    // 渲染匹配结果
+                    renderMatchingResults(matchingResults);
+                    
+                    // 显示匹配结果区域
+                    document.getElementById('matching-results').classList.remove('hidden');
+                }
+            });
+            
+            // 渲染匹配结果
+            function renderMatchingResults(results) {
+                const resultsList = document.getElementById('results-list');
+                resultsList.innerHTML = '';
+                
+                results.forEach(result => {
+                    const resultElement = document.createElement('div');
+                    resultElement.className = 'bg-white p-4 rounded-lg border border-gray-100 shadow-sm';
+                    
+                    // 结果内容
+                    const resultContent = `
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-gray-800">${result.company}</h3>
+                                <p class="text-xs text-gray-500 mt-1">${result.material} | ${result.price}元/㎡</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-500 text-xs">★</span>
+                                <span class="text-sm font-bold text-gray-800">${result.rating}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                            <span class="flex items-center gap-1">📍 ${result.distance}km</span>
+                            <span class="flex items-center gap-1">🕒 ${result.experience}经验</span>
+                            <button class="ml-auto bg-blue-600 text-white text-xs px-3 py-1 rounded-full view-detail-btn" data-company="${result.company}" data-price="${result.price}">
+                                查看详情
+                            </button>
+                        </div>
+                    `;
+                    
+                    resultElement.innerHTML = resultContent;
+                    resultsList.appendChild(resultElement);
+                });
+                
+                // 为所有"查看详情"按钮添加点击事件
+                const viewDetailBtns = resultsList.querySelectorAll('.view-detail-btn');
+                viewDetailBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const companyName = this.getAttribute('data-company');
+                        const price = this.getAttribute('data-price');
+                        handleWallMatching(companyName, price);
+                    });
+                });
+            }
+            
+            // 点击模态框外部关闭
+            if (taskDetailModal) {
+                taskDetailModal.addEventListener('click', function(e) {
+                    if (e.target === taskDetailModal) {
+                        hideModal();
+                    }
+                });
+            }
+            
+            // 聊天消息发送功能
+            const messageInput = document.getElementById('message-input');
+            const sendBtn = document.getElementById('send-btn');
+            const chatContainer = document.querySelector('#consult .p-4.pt-8');
+            
+            // 发送消息函数
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message) {
+                    // 创建新消息元素
+                    const messageElement = document.createElement('div');
+                    messageElement.className = 'flex items-start justify-end gap-3 mb-6';
+                    messageElement.innerHTML = `
+                        <div class="bg-blue-600 p-3 rounded-lg rounded-tr-none">
+                            <p class="text-sm text-white">${message}</p>
+                            <p class="text-xs text-blue-200 mt-1">${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden flex-shrink-0">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="用户头像" class="w-full h-full object-cover">
+                        </div>
+                    `;
+                    
+                    // 添加到聊天容器
+                    chatContainer.appendChild(messageElement);
+                    
+                    // 清空输入框
+                    messageInput.value = '';
+                    
+                    // 滚动到底部
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }
+            }
+            
+            // 点击发送按钮发送消息
+            if (sendBtn) {
+                sendBtn.addEventListener('click', sendMessage);
+            }
+            
+            // 回车键发送消息
+            if (messageInput) {
+                messageInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <!-- 更新报价模态框 -->
+    <div id="update-quote-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-md p-4">
+            <!-- 模态框头部 -->
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-800">更新报价</h3>
+                <button class="p-2 rounded-full hover:bg-gray-100" id="close-update-modal">
+                    ✕
+                </button>
+            </div>
+            
+            <!-- 模态框内容 -->
+            <div class="mb-4">
+                <label class="text-sm font-bold text-gray-500 mb-2 block">报价金额（元/㎡）</label>
+                <input type="number" id="new-quote-input" placeholder="请输入新的报价金额" step="0.01" class="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="flex gap-3">
+                <button class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg font-bold hover:bg-gray-300 transition-colors" id="cancel-update-btn">
+                    取消
+                </button>
+                <button class="flex-1 bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors" id="confirm-update-btn">
+                    确认更新
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 商机撮合界面 -->
+    <div id="business-matching" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-to-business-workbench">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">商机撮合</h1>
+            </div>
+        </div>
+        
+        <!-- 商机撮合内容 -->
+        <div class="p-4">
+            <!-- 商机列表 -->
+            <div id="business-list-section" class="mb-6">
+                <h2 class="text-base font-bold text-gray-800 mb-4">商机列表</h2>
+                <div class="space-y-3" id="business-opportunity-list">
+                    <!-- 商机列表项将动态添加 -->
+                </div>
+            </div>
+            
+            <!-- 商机详情 -->
+            <div id="business-detail-section" class="hidden">
+                <!-- 商机基本信息 -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">商机信息</h3>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">商机名称：</span>
+                        <span class="text-sm font-bold text-gray-800" id="business-name">万科城-室内大理石采购</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">商机状态：</span>
+                        <span class="text-sm font-bold text-blue-600" id="business-status">待撮合</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">发布时间：</span>
+                        <span class="text-sm text-gray-800" id="business-publish-time">2023-12-18</span>
+                    </div>
+                </div>
+                
+                <!-- 需求详情 -->
+                <div class="bg-white p-4 rounded-lg border border-gray-100 mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-3">需求详情</h3>
+                    <div class="mb-3">
+                        <h4 class="text-xs font-bold text-gray-500 mb-1">采购品种</h4>
+                        <p class="text-sm text-gray-800" id="business-material">大理石</p>
+                    </div>
+                    <div class="mb-3">
+                        <h4 class="text-xs font-bold text-gray-500 mb-1">采购数量</h4>
+                        <p class="text-sm text-gray-800" id="business-quantity">1000㎡</p>
+                    </div>
+                    <div class="mb-3">
+                        <h4 class="text-xs font-bold text-gray-500 mb-1">预算范围</h4>
+                        <p class="text-sm text-gray-800" id="business-budget">180-200元/㎡</p>
+                    </div>
+                    <div class="mb-3">
+                        <h4 class="text-xs font-bold text-gray-500 mb-1">交货时间</h4>
+                        <p class="text-sm text-gray-800" id="business-delivery-time">2024-01-15</p>
+                    </div>
+                </div>
+                
+                <!-- 匹配供应商 -->
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-3">匹配供应商</h3>
+                    <div class="space-y-3" id="matched-suppliers">
+                        <!-- 匹配供应商将动态添加 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 履约订单界面 -->
+    <div id="fulfillment-orders" class="max-w-md mx-auto bg-white min-h-screen shadow-2xl overflow-hidden hidden">
+        <!-- 头部 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <button class="p-2 bg-gray-100 rounded-full" id="back-to-fulfillment-workbench">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <h1 class="text-lg font-bold text-gray-800">履约订单</h1>
+            </div>
+        </div>
+        
+        <!-- 履约订单内容 -->
+        <div class="p-4">
+            <!-- 订单列表 -->
+            <div id="order-list-section">
+                <h2 class="text-base font-bold text-gray-800 mb-4">订单列表</h2>
+                <div class="space-y-3" id="fulfillment-order-list">
+                    <!-- 订单列表项将动态添加 -->
+                </div>
+            </div>
+            
+            <!-- 订单详情 -->
+            <div id="order-detail-section" class="hidden">
+                <h2 class="text-base font-bold text-gray-800 mb-4">订单详情</h2>
+                
+                <!-- 订单基本信息 -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">订单基本信息</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">订单名称：</span>
+                            <span class="text-sm font-bold text-gray-800" id="order-detail-name">万科城-室内大理石采购</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">订单状态：</span>
+                            <span class="text-sm font-bold text-blue-600" id="order-detail-status">已下单</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">订单编号：</span>
+                            <span class="text-sm text-gray-800" id="order-detail-number">SC-20231218-001</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">创建时间：</span>
+                            <span class="text-sm text-gray-800" id="order-detail-time">2023-12-18</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 供应商信息 -->
+                <div class="bg-white p-4 rounded-lg border border-gray-100 mb-4">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">供应商信息</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">供应商名称：</span>
+                            <span class="text-sm text-gray-800" id="order-detail-supplier">石材供应商A</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 订单金额信息 -->
+                <div class="bg-white p-4 rounded-lg border border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-800 mb-2">订单金额信息</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">单价：</span>
+                            <span class="text-sm text-gray-800" id="order-detail-amount">189.05元/㎡</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">数量：</span>
+                            <span class="text-sm text-gray-800" id="order-detail-quantity">1000㎡</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">总金额：</span>
+                            <span class="text-sm font-bold text-gray-800" id="order-detail-total">189050元</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
